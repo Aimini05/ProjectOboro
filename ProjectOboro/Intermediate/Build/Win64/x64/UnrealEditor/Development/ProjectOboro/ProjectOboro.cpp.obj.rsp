@@ -1,0 +1,14 @@
+"C:/GitHub/ProjectOboro/ProjectOboro/Source/ProjectOboro/ProjectOboro.cpp"
+@"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectOboro/ProjectOboro.Shared.rsp"
+/FI"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/ProjectOboroEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
+/FI"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectOboro/Definitions.ProjectOboro.h"
+/Yu"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/ProjectOboroEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h"
+/Fp"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/ProjectOboroEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.pch"
+/Fo"C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectOboro/ProjectOboro.cpp.obj"
+/experimental:log "C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectOboro/ProjectOboro.cpp.sarif"
+/sourceDependencies "C:/GitHub/ProjectOboro/ProjectOboro/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectOboro/ProjectOboro.cpp.dep.json"
+/nologo
+/TP
+/GR-
+/std:c++20
+/wd5054
