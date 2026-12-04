@@ -1,0 +1,14 @@
+{
+	"Targets": [
+		{
+			"Name": "ProjectOboro",
+			"Path": "..\\Source\\ProjectOboro.Target.cs",
+			"Type": "Game"
+		},
+		{
+			"Name": "ProjectOboroEditor",
+			"Path": "..\\Source\\ProjectOboroEditor.Target.cs",
+			"Type": "Editor"
+		}
+	]
+}
