@@ -1,8 +1,0 @@
-{
-	"SourceFiles": [
-		"C:\\GitHub\\ProjectOboro\\ProjectOboro\\Source\\ProjectOboro\\ProjectOboro.Build.cs",
-		"C:\\GitHub\\ProjectOboro\\ProjectOboro\\Source\\ProjectOboro.Target.cs",
-		"C:\\GitHub\\ProjectOboro\\ProjectOboro\\Source\\ProjectOboroEditor.Target.cs"
-	],
-	"EngineVersion": "5.8.4"
-}
