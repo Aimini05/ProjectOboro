@@ -58,6 +58,11 @@ void AYamatoCharacter::SetupPlayerInputComponent(
     {
         EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered,this,&AYamatoCharacter::Look);
     }
+    
+    if (LookActionGamepad)
+    {
+        EnhancedInput->BindAction(LookActionGamepad, ETriggerEvent::Triggered, this, &AYamatoCharacter::Look);
+    }
 
     if (JumpAction)
     {
@@ -67,6 +72,44 @@ void AYamatoCharacter::SetupPlayerInputComponent(
 
         EnhancedInput->BindAction(JumpAction, ETriggerEvent::Canceled, this, &ACharacter::StopJumping);
     }
+    
+    if (AimAction)
+    {
+        EnhancedInput->BindAction(AimAction, ETriggerEvent::Started, this, &AYamatoCharacter::StartAim);
+        
+        EnhancedInput->BindAction(AimAction, ETriggerEvent::Completed, this, &AYamatoCharacter::StopAim);
+        
+        EnhancedInput->BindAction(AimAction, ETriggerEvent::Canceled, this, &AYamatoCharacter::StopAim);
+    }
+}
+
+void AYamatoCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    
+    // The values when exploring, not when aiming with gun. The values will change when aiming with gun or bow/arrow
+    ExploreArmLength = CameraBoom->TargetArmLength;
+    ExploreSocketOffset = CameraBoom->SocketOffset;
+    ExploreFOV = FollowCamera->FieldOfView;
+    ExploreWalkSpeed = GetCharacterMovement()->MaxWalkSpeed;
+}
+
+void AYamatoCharacter::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+    
+    const float TargetAlpha = bIsAiming ? 1.f : 0.f;
+    if (AimAlpha == TargetAlpha)
+    {
+        return;
+    }
+    
+    AimAlpha = FMath::FInterpConstantTo(AimAlpha, TargetAlpha, DeltaTime, 4.0f);
+    const float Blend = FMath::SmoothStep(0.f, 1.f, AimAlpha);
+    
+    CameraBoom->TargetArmLength = FMath::Lerp(ExploreArmLength, AimArmLength, Blend);
+    CameraBoom->SocketOffset = ExploreSocketOffset + AimShoulderOffset * Blend;
+    FollowCamera->SetFieldOfView(FMath::Lerp(ExploreFOV, AimFOV, Blend));
 }
 
 void AYamatoCharacter::Move(const FInputActionValue& Value)
@@ -96,4 +139,33 @@ void AYamatoCharacter::Look(const FInputActionValue& Value)
 
     AddControllerYawInput(LookVector.X);
     AddControllerPitchInput(-LookVector.Y);
+}
+
+void AYamatoCharacter::LookGamepad(const FInputActionValue& Value)
+{
+    const FVector2D LookVector = Value.Get<FVector2D>();
+
+    AddControllerYawInput(LookVector.X);
+    AddControllerPitchInput(LookVector.Y);
+}
+
+void AYamatoCharacter::StartAim()
+{
+    SetAiming(true);
+}
+
+void AYamatoCharacter::StopAim()
+{
+    SetAiming(false);
+}
+
+void AYamatoCharacter::SetAiming(bool bNewAiming)
+{
+    bIsAiming = bNewAiming;
+    
+    UCharacterMovementComponent* Movement = GetCharacterMovement();
+    Movement->bOrientRotationToMovement = !bIsAiming;
+    Movement->bUseControllerDesiredRotation = bIsAiming;
+    Movement->MaxWalkSpeed = bIsAiming ? ExploreWalkSpeed * 0.6f : ExploreWalkSpeed;
+    
 }
